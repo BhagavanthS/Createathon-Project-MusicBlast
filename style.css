@@ -699,3 +699,110 @@ footer {
     font-size: 1.55rem;
   }
 }
+
+@media (max-width: 480px) {
+  body {
+    padding-bottom: 24px;
+  }
+
+  #topNav {
+    min-height: 0;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nav-brand {
+    min-height: 28px;
+  }
+
+  .nav-links {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 4px 2px 6px;
+    scrollbar-width: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links a,
+  #themeToggle {
+    white-space: nowrap;
+  }
+
+  #hero {
+    padding-top: 150px;
+  }
+
+  .hero-badge {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.8rem, 10vw, 2.2rem);
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .container {
+    padding: 0 12px;
+  }
+
+  .glass {
+    padding: 20px 14px;
+    border-radius: 16px;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .section-lead {
+    font-size: 0.92rem;
+  }
+
+  .lineup-row {
+    padding: 14px;
+  }
+
+  .lineup-time {
+    min-width: 0;
+  }
+
+  #countdown {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 96px));
+  }
+
+  .time-box {
+    min-width: 0;
+  }
+
+  input,
+  select {
+    font-size: 16px;
+  }
+
+  .terms-row {
+    align-items: flex-start;
+  }
+
+  #ticketDetails {
+    padding: 18px 16px;
+  }
+}
