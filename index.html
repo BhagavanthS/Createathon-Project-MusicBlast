@@ -1,0 +1,235 @@
+<html>
+<head>
+  <title>MusicBlast 2027 | Presented by Team HypeX</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Smooth Wordmark Opening Animation -->
+  <div id="introOverlay">
+    <div id="introStage" class="discord-morph">
+      <span class="morph-x">X</span>
+      <span class="morph-hype">HYPE</span>
+    </div>
+    <p id="introTag">PRESENTS</p>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <nav id="topNav">
+    <a href="#hero" id="navLogoDock" class="nav-brand">
+      <span class="brand-hype">HYPE</span><span class="brand-x">X</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#lineup">Lineup</a>
+      <a href="#trailer">Trailer</a>
+      <a href="#countdown-sec">Countdown</a>
+      <a href="#register">Register</a>
+      <a href="#team">Team HypeX</a>
+      <button id="themeToggle" type="button">Light Mode</button>
+    </div>
+  </nav>
+
+  <!-- Main Content Wrapper -->
+  <main class="container">
+
+    <!-- Clean Professional Hero Section -->
+    <header id="hero">
+      <div class="hero-badge">TEAM HYPEX PRESENTS</div>
+      <h1 class="hero-title">MUSIC<span>BLAST</span> 2027</h1>
+      <p class="subtitle">Three Days of High-Voltage Electronic, Indie and Synthwave Performances at CODISSIA Grounds, Coimbatore</p>
+      <div class="hero-actions">
+        <a href="#register" class="btn">Book Festival Passes</a>
+        <a href="#lineup" class="btn btn-outline">View Artist Lineup</a>
+      </div>
+    </header>
+
+    <!-- Event Overview & Amenities -->
+    <section id="about" class="glass">
+      <h2>About The Festival</h2>
+      <p class="section-lead">
+        <strong>MusicBlast 2027</strong> is South India's premier 3-day open-air music and visual arts experience, featuring 25+ live acts, spatial surround audio, and interactive light installations.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="info-tag">DAY 01 | MARCH 15</span>
+          <h3>Neon Synth and EDM Night</h3>
+          <p>High-energy bass drops, holographic stage visuals, and midnight DJ headliners.</p>
+        </div>
+        <div class="info-card">
+          <span class="info-tag">DAY 02 | MARCH 16</span>
+          <h3>Indie and Live Fusion</h3>
+          <p>Live bands, unplugged sunset sessions, and South Indian electronic fusion artists.</p>
+        </div>
+        <div class="info-card">
+          <span class="info-tag">DAY 03 | MARCH 17</span>
+          <h3>Grand Finale and Laser Show</h3>
+          <p>All-star closing set synchronized with a 360-degree pyrotechnic light show.</p>
+        </div>
+      </div>
+
+      <div class="event-meta">
+        <span><strong>Venue:</strong> CODISSIA Trade Fair Complex, Coimbatore</span>
+        <span><strong>Dates:</strong> March 15 to 17, 2027</span>
+        <span><strong>Gates Open:</strong> 4:00 PM Daily</span>
+      </div>
+    </section>
+
+    <!-- Artist Lineup & Stage Schedule -->
+    <section id="lineup" class="glass">
+      <h2>Headlining Artists and Schedule</h2>
+      <p class="section-lead">Explore the main stage sets and acoustic dome performances across all three festival nights.</p>
+
+      <div class="lineup-list">
+        <div class="lineup-row">
+          <div class="lineup-time">7:30 PM | MAIN STAGE</div>
+          <div class="lineup-artist">
+            <strong>KSHMR and Lost Stories</strong>
+            <span>Progressive House and Desi Bass Set</span>
+          </div>
+          <span class="stage-pill">Day 1</span>
+        </div>
+        <div class="lineup-row">
+          <div class="lineup-time">8:30 PM | MAIN STAGE</div>
+          <div class="lineup-artist">
+            <strong>Thaikkudam Bridge</strong>
+            <span>Live Rock, Classical and Folk Fusion</span>
+          </div>
+          <span class="stage-pill">Day 2</span>
+        </div>
+        <div class="lineup-row">
+          <div class="lineup-time">9:00 PM | NEON ARENA</div>
+          <div class="lineup-artist">
+            <strong>Nucleya and Ritviz</strong>
+            <span>Future Bass and Indie Electronic Showcase</span>
+          </div>
+          <span class="stage-pill">Day 3</span>
+        </div>
+        <div class="lineup-row">
+          <div class="lineup-time">10:30 PM | 360 DOME</div>
+          <div class="lineup-artist">
+            <strong>Midnight Synth Collective</strong>
+            <span>Immersive Spatial Audio Closing Finale</span>
+          </div>
+          <span class="stage-pill">All Nights</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Trailer Section -->
+    <section id="trailer" class="glass">
+      <h2>Official Festival Trailer</h2>
+      <div class="video-wrap">
+        <video controls poster="poster.jpg">
+          <source src="trailer.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section id="countdown-sec" class="glass">
+      <h2>Event Starts In</h2>
+      <div id="countdown">
+        <div class="time-box"><span id="days">00</span><small>Days</small></div>
+        <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>Mins</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>Secs</small></div>
+      </div>
+    </section>
+
+    <!-- Expanded Registration Section -->
+    <section id="register" class="glass">
+      <h2>Register for Festival Passes</h2>
+      <p class="section-lead">Complete all attendee details below to generate your digital festival pass and merchandise kit.</p>
+
+      <form id="regForm" novalidate>
+        <div class="form-grid">
+          <input type="text" id="fullName" placeholder="Full Name" required>
+          <input type="email" id="email" placeholder="Email Address" required>
+          <input type="tel" id="phone" placeholder="10-Digit Phone Number" required>
+          <input type="number" id="age" placeholder="Age (16 to 80)" min="16" max="80" required>
+          <input type="text" id="city" placeholder="City / District" required>
+          <input type="tel" id="emergencyPhone" placeholder="Emergency Contact (10 Digits)" required>
+
+          <select id="passType" required>
+            <option value="">Select Pass Tier</option>
+            <option value="General Admission (Rs. 1,499)">General Admission - Rs. 1,499</option>
+            <option value="VIP Front Row (Rs. 3,999)">VIP Front Row - Rs. 3,999</option>
+            <option value="All-Access Backstage (Rs. 6,999)">All-Access Backstage - Rs. 6,999</option>
+          </select>
+
+          <select id="ticketQty" required>
+            <option value="">Number of Passes</option>
+            <option value="1 Pass">1 Pass</option>
+            <option value="2 Passes">2 Passes</option>
+            <option value="3 Passes">3 Passes</option>
+            <option value="4 Passes (Group)">4 Passes (Group)</option>
+          </select>
+
+          <select id="shirtSize" required>
+            <option value="">Complimentary Merch T-Shirt Size</option>
+            <option value="S">Small (S)</option>
+            <option value="M">Medium (M)</option>
+            <option value="L">Large (L)</option>
+            <option value="XL">Extra Large (XL)</option>
+          </select>
+
+          <select id="attendDay" required>
+            <option value="">Preferred Entry Schedule</option>
+            <option value="All 3 Days Full Pass">All 3 Days Full Pass</option>
+            <option value="Day 1 Only (March 15)">Day 1 Only (March 15)</option>
+            <option value="Day 2 Only (March 16)">Day 2 Only (March 16)</option>
+            <option value="Day 3 Only (March 17)">Day 3 Only (March 17)</option>
+          </select>
+        </div>
+
+        <label class="terms-row">
+          <input type="checkbox" id="agreeTerms">
+          <span>I confirm that the details entered are accurate and agree to the festival entry guidelines.</span>
+        </label>
+
+        <p id="errorMsg"></p>
+        <button type="submit">Confirm and Book Pass</button>
+      </form>
+    </section>
+
+    <!-- Team HypeX Section -->
+    <section id="team" class="glass">
+      <h2>About Team HypeX</h2>
+      <p class="section-lead">
+        Engineered by <strong>Team HypeX</strong>, First-Year B.E. Artificial Intelligence and Machine Learning innovators at Sri Eshwar College of Engineering.
+      </p>
+      <div class="team-grid">
+        <div class="member-card">
+          <h3>Bhagavanth</h3>
+          <span class="roll-badge">26AM018</span>
+          <p>Full-Stack and UI Architecture</p>
+        </div>
+        <div class="member-card">
+          <h3>Anbarasu</h3>
+          <span class="roll-badge">26AM011</span>
+          <p>Frontend and Interactive Logic</p>
+        </div>
+        <div class="member-card">
+          <h3>GopiKrishnan</h3>
+          <span class="roll-badge">26AM030</span>
+          <p>Media and Validation Systems</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>2027 MusicBlast Festival | Engineered by <strong>Team HypeX</strong></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

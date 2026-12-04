@@ -1,0 +1,701 @@
+:root {
+  --bg-gradient: radial-gradient(circle at 20% 20%, indigo, midnightblue, black);
+  --text-main: white;
+  --text-muted: lightgray;
+  --nav-bg: rgba(12, 10, 32, 0.72);
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --card-inner: rgba(0, 0, 0, 0.38);
+  --input-bg: rgba(15, 12, 38, 0.82);
+  --accent: cyan;
+}
+
+body.light-mode {
+  --bg-gradient: linear-gradient(135deg, aliceblue, lavender, ghostwhite);
+  --text-main: midnightblue;
+  --text-muted: darkslateblue;
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(72, 61, 139, 0.22);
+  --card-inner: rgba(255, 255, 255, 0.88);
+  --input-bg: white;
+  --accent: royalblue;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Outfit', system-ui, sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-main);
+  text-align: center;
+  padding-bottom: 50px;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+#bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+}
+
+/* =========================================================
+   1. SMOOTH OPENING MORPH ("HYPEX" -> "X")
+   ========================================================= */
+#introOverlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, midnightblue, black);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+#introOverlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.discord-morph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(3.6rem, 10vw, 6.8rem);
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1;
+  user-select: none;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.morph-hype {
+  order: 1;
+  display: inline-block;
+  color: white;
+  z-index: 1;
+  animation: discordTextRetract 2.1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.morph-x {
+  order: 2;
+  display: inline-block;
+  margin-left: 6px;
+  z-index: 2;
+  background: linear-gradient(135deg, cyan, mediumslateblue, magenta);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgba(0, 255, 255, 0.6));
+  animation: discordIconCenter 2.1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+#introTag {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: cyan;
+  animation: tagFade 2.1s ease forwards;
+}
+
+@keyframes discordTextRetract {
+  0%, 28% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0px);
+  }
+  58%, 100% {
+    opacity: 0;
+    transform: translateX(70px);
+    filter: blur(4px);
+  }
+}
+
+@keyframes discordIconCenter {
+  0%, 28% {
+    transform: translateX(0) scale(1);
+  }
+  58%, 85% {
+    transform: translateX(-115px) scale(1.38);
+  }
+  100% {
+    transform: translateX(-115px) scale(1.25);
+  }
+}
+
+@keyframes tagFade {
+  0%, 30% { opacity: 1; }
+  60%, 100% { opacity: 0; }
+}
+
+/* =========================================================
+   2. STICKY NAVBAR & DOCKED HYPEX BRAND
+   ========================================================= */
+#topNav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 68px;
+  padding: 10px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+  z-index: 1000;
+  transition: background 0.4s ease;
+}
+
+.nav-brand {
+  text-decoration: none;
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  display: inline-flex;
+  align-items: center;
+  opacity: 0;
+  transform: scale(0.75);
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-brand.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.brand-hype {
+  color: var(--text-main);
+}
+
+.brand-x {
+  background: linear-gradient(135deg, cyan, magenta);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.light-mode .brand-x {
+  background: linear-gradient(135deg, royalblue, darkviolet);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+#themeToggle {
+  margin: 0;
+  padding: 7px 15px;
+  font-size: 0.85rem;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  box-shadow: none;
+}
+
+#themeToggle:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* =========================================================
+   3. CLEAN PROFESSIONAL HERO SECTION (AS BEFORE)
+   ========================================================= */
+.container {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+#hero {
+  padding-top: 135px;
+  padding-bottom: 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-badge {
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  background: rgba(0, 255, 255, 0.14);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin: 8px 0 12px;
+  line-height: 1.1;
+}
+
+.hero-title span {
+  background: linear-gradient(90deg, cyan, mediumslateblue);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.light-mode .hero-title span {
+  background: linear-gradient(90deg, royalblue, darkviolet);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 1.08rem;
+  color: var(--text-muted);
+  max-width: 660px;
+  margin: 10px auto 26px;
+  line-height: 1.5;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   4. LIQUID GLASS SECTIONS, LINEUP & EXPANDED FORM
+   ========================================================= */
+.glass {
+  width: 100%;
+  margin: 32px auto;
+  padding: 36px 32px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  scroll-margin-top: 90px;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.section-lead {
+  max-width: 680px;
+  margin: 0 auto 26px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Event Info Grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.info-card {
+  background: var(--card-inner);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-tag {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.info-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.info-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.event-meta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--glass-border);
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* Artist Lineup List */
+.lineup-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.lineup-row {
+  background: var(--card-inner);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.lineup-time {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--accent);
+  min-width: 175px;
+}
+
+.lineup-artist {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.lineup-artist strong {
+  font-size: 1.08rem;
+}
+
+.lineup-artist span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.stage-pill {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(65, 105, 225, 0.22);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Video */
+.video-wrap {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+video {
+  width: 100%;
+  display: block;
+  border-radius: 14px;
+  background: black;
+  border: 1px solid var(--glass-border);
+}
+
+/* Countdown */
+#countdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.time-box {
+  background: var(--card-inner);
+  border: 1px solid var(--glass-border);
+  padding: 18px 14px;
+  border-radius: 16px;
+  min-width: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.time-box span {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.time-box small {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Expanded 2-Column Registration Form */
+form {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--input-bg);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.98rem;
+}
+
+.terms-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-align: left;
+}
+
+.terms-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: royalblue;
+  flex-shrink: 0;
+}
+
+button, .btn {
+  display: inline-block;
+  padding: 14px 28px;
+  background: linear-gradient(90deg, royalblue, darkviolet);
+  color: white;
+  font-family: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--text-main);
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+#errorMsg {
+  color: crimson;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Team HypeX Grid */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.member-card {
+  background: var(--card-inner);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.member-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.12rem;
+}
+
+.roll-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(65, 105, 225, 0.2);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.member-card p {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+#ticketDetails {
+  max-width: 560px;
+  text-align: left;
+  background: var(--card-inner);
+  padding: 22px 24px;
+  border-radius: 16px;
+  margin: 22px auto;
+  border: 1px solid var(--glass-border);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 18px;
+}
+
+#ticketDetails p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+footer {
+  margin-top: 40px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   5. RESPONSIVE MEDIA QUERIES (ALL SCREEN WIDTHS)
+   ========================================================= */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1120px;
+  }
+  .glass {
+    padding: 42px 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .info-grid,
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  #topNav {
+    padding: 10px 14px;
+    justify-content: center;
+  }
+
+  .nav-links {
+    gap: 12px;
+    font-size: 0.85rem;
+  }
+
+  #hero {
+    padding-top: 155px;
+  }
+
+  .hero-title {
+    font-size: 2.4rem;
+    letter-spacing: 1px;
+  }
+
+  .glass {
+    padding: 24px 18px;
+    margin: 22px auto;
+  }
+
+  .info-grid,
+  .team-grid,
+  .form-grid,
+  #ticketDetails {
+    grid-template-columns: 1fr;
+  }
+
+  .lineup-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #countdown {
+    gap: 8px;
+  }
+
+  .time-box {
+    min-width: 68px;
+    padding: 12px 8px;
+  }
+
+  .time-box span {
+    font-size: 1.55rem;
+  }
+}
