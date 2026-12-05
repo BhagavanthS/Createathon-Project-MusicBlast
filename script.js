@@ -1,4 +1,4 @@
-// 1. Smooth Intro Morph -> Dock to Top Navbar
+// 1. Opening Morph -> Dock to Top Navbar
 const introOverlay = document.getElementById("introOverlay");
 const introStage = document.getElementById("introStage");
 const navLogoDock = document.getElementById("navLogoDock");
@@ -39,7 +39,7 @@ if (themeBtn) {
 }
 
 
-// 3. Subtle Interactive Particle & Orb Canvas Background (As Before)
+// 3. Interactive Particle & Orb Canvas Background
 const canvas = document.getElementById("bgCanvas");
 const ctx = canvas.getContext("2d");
 let w = 0, h = 0, particles = [], orbs = [];
@@ -145,7 +145,28 @@ function animateBg() {
 animateBg();
 
 
-// 4. Countdown Timer
+// 4. Lineup Day Filter
+const filterBtns = document.querySelectorAll(".filter-btn");
+const lineupRows = document.querySelectorAll(".lineup-row");
+
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const day = btn.dataset.day;
+
+    lineupRows.forEach((row) => {
+      if (day === "all" || row.dataset.day.includes(day)) {
+        row.style.display = "flex";
+      } else {
+        row.style.display = "none";
+      }
+    });
+  });
+});
+
+
+// 5. Countdown Timer
 const countdownEl = document.getElementById("countdown");
 if (countdownEl) {
   const eventDate = new Date("March 15, 2027 18:00:00").getTime();
@@ -173,7 +194,185 @@ if (countdownEl) {
 }
 
 
-// 5. Expanded Form Validation & Redirect to Confirmation Page
+// 6. BookMyShow-Style Multi-Tier Arena Seat Allocation
+const seatMap = document.getElementById("seatMap");
+const qtySelect = document.getElementById("ticketQty");
+let selectedSeats = []; // Stores objects: { id, tier, price }
+let activePayMethod = "UPI";
+
+if (seatMap) {
+  const tiers = [
+    {
+      name: "GENERAL ADMISSION",
+      price: 1499,
+      rows: ["G", "F", "E"],
+      cols: 12,
+      aisleAfter: [3, 9],
+      sold: ["G5", "G6", "F4", "F9", "E7", "E8"]
+    },
+    {
+      name: "VIP FRONT ROW",
+      price: 3999,
+      rows: ["D", "C"],
+      cols: 10,
+      aisleAfter: [5],
+      sold: ["D3", "D4", "C6", "C7"]
+    },
+    {
+      name: "ALL-ACCESS BACKSTAGE LOUNGE",
+      price: 6999,
+      rows: ["B", "A"],
+      cols: 8,
+      aisleAfter: [4],
+      sold: ["B4", "A4", "A5"]
+    }
+  ];
+
+  tiers.forEach((tier) => {
+    const block = document.createElement("div");
+    block.className = "bms-tier-block";
+
+    const header = document.createElement("div");
+    header.className = "bms-tier-header";
+    header.innerHTML = `${tier.name} <span>Rs. ${tier.price}</span>`;
+    block.appendChild(header);
+
+    tier.rows.forEach((rowLetter) => {
+      const rowDiv = document.createElement("div");
+      rowDiv.className = "bms-row";
+
+      const label = document.createElement("span");
+      label.className = "bms-row-label";
+      label.textContent = rowLetter;
+      rowDiv.appendChild(label);
+
+      for (let num = 1; num <= tier.cols; num++) {
+        const seatId = `${rowLetter}${num}`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bms-seat";
+        btn.textContent = String(num).padStart(2, "0");
+        btn.dataset.seatId = seatId;
+        btn.title = `${seatId} - ${tier.name} (Rs. ${tier.price})`;
+
+        if (tier.sold.includes(seatId)) {
+          btn.classList.add("sold");
+          btn.disabled = true;
+        } else {
+          btn.addEventListener("click", () => toggleBmsSeat(seatId, tier.name, tier.price, btn));
+        }
+
+        rowDiv.appendChild(btn);
+
+        if (tier.aisleAfter.includes(num)) {
+          const aisle = document.createElement("span");
+          aisle.className = "bms-aisle";
+          rowDiv.appendChild(aisle);
+        }
+      }
+      block.appendChild(rowDiv);
+    });
+
+    seatMap.appendChild(block);
+  });
+}
+
+function getRequiredQty() {
+  return qtySelect ? parseInt(qtySelect.value, 10) || 1 : 1;
+}
+
+function toggleBmsSeat(seatId, tierName, price, btn) {
+  const maxSeats = getRequiredQty();
+  const existingIdx = selectedSeats.findIndex((s) => s.id === seatId);
+
+  if (existingIdx > -1) {
+    selectedSeats.splice(existingIdx, 1);
+    btn.classList.remove("selected");
+  } else {
+    if (selectedSeats.length >= maxSeats) {
+      const oldest = selectedSeats.shift();
+      const oldBtn = document.querySelector(`.bms-seat[data-seat-id="${oldest.id}"]`);
+      if (oldBtn) oldBtn.classList.remove("selected");
+    }
+    selectedSeats.push({ id: seatId, tier: tierName, price });
+    btn.classList.add("selected");
+  }
+  updateCheckoutSummary();
+}
+
+function updateCheckoutSummary() {
+  const maxSeats = getRequiredQty();
+
+  while (selectedSeats.length > maxSeats) {
+    const removed = selectedSeats.pop();
+    const remBtn = document.querySelector(`.bms-seat[data-seat-id="${removed.id}"]`);
+    if (remBtn) remBtn.classList.remove("selected");
+  }
+
+  const reqText = document.getElementById("requiredSeatsText");
+  const selText = document.getElementById("selectedSeatsText");
+  const tierDisplay = document.getElementById("selectedTierDisplay");
+
+  if (reqText) reqText.textContent = `${selectedSeats.length} / ${maxSeats} Selected`;
+  if (selText) selText.textContent = selectedSeats.length ? selectedSeats.map((s) => s.id).join(", ") : "None";
+
+  const uniqueTiers = [...new Set(selectedSeats.map((s) => s.tier))];
+  if (tierDisplay) {
+    tierDisplay.value = uniqueTiers.length ? uniqueTiers.join(" + ") : "Select seats below to auto-detect tier";
+  }
+
+  const subtotal = selectedSeats.reduce((sum, s) => sum + s.price, 0);
+  const fee = subtotal > 0 ? Math.round(subtotal * 0.05) : 0;
+  const total = subtotal + fee;
+
+  const breakdown = document.getElementById("tierBreakdown");
+  if (breakdown) {
+    breakdown.innerHTML = `
+      <span>Selected Tickets (${selectedSeats.length} Seat${selectedSeats.length === 1 ? "" : "s"})</span>
+      <strong>Rs. ${subtotal}</strong>
+    `;
+  }
+  if (document.getElementById("summaryFee")) document.getElementById("summaryFee").textContent = fee;
+  if (document.getElementById("summaryTotal")) document.getElementById("summaryTotal").textContent = total;
+  if (document.getElementById("btnPayAmount")) document.getElementById("btnPayAmount").textContent = total;
+}
+
+if (qtySelect) qtySelect.addEventListener("change", updateCheckoutSummary);
+
+
+// 7. Payment Tabs & Input Formatting
+const payTabs = document.querySelectorAll(".pay-tab");
+payTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    payTabs.forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+    activePayMethod = tab.dataset.method;
+
+    document.getElementById("payPanelUPI").classList.toggle("hidden", activePayMethod !== "UPI");
+    document.getElementById("payPanelCard").classList.toggle("hidden", activePayMethod !== "Card");
+    document.getElementById("payPanelNetBanking").classList.toggle("hidden", activePayMethod !== "NetBanking");
+  });
+});
+
+const cardNumberInput = document.getElementById("cardNumber");
+if (cardNumberInput) {
+  cardNumberInput.addEventListener("input", (e) => {
+    let val = e.target.value.replace(/\D/g, "").substring(0, 16);
+    e.target.value = val.replace(/(.{4})/g, "$1 ").trim();
+  });
+}
+
+const cardExpiryInput = document.getElementById("cardExpiry");
+if (cardExpiryInput) {
+  cardExpiryInput.addEventListener("input", (e) => {
+    let val = e.target.value.replace(/\D/g, "").substring(0, 4);
+    if (val.length >= 3) val = val.slice(0, 2) + "/" + val.slice(2);
+    e.target.value = val;
+  });
+}
+
+
+// 8. Validation & Confirmation Redirect
 const regForm = document.getElementById("regForm");
 if (regForm) {
   regForm.addEventListener("submit", function (e) {
@@ -185,8 +384,7 @@ if (regForm) {
     const age = parseInt(document.getElementById("age").value, 10);
     const city = document.getElementById("city").value.trim();
     const emergencyPhone = document.getElementById("emergencyPhone").value.trim();
-    const pass = document.getElementById("passType").value;
-    const qty = document.getElementById("ticketQty").value;
+    const qty = getRequiredQty();
     const shirt = document.getElementById("shirtSize").value;
     const attendDay = document.getElementById("attendDay").value;
     const agreed = document.getElementById("agreeTerms").checked;
@@ -219,20 +417,71 @@ if (regForm) {
       errorMsg.textContent = "Please enter a valid 10-digit emergency contact different from your phone.";
       return;
     }
-    if (!pass || !qty || !shirt || !attendDay) {
-      errorMsg.textContent = "Please select your pass tier, quantity, T-shirt size, and entry schedule.";
+    if (!attendDay || !shirt) {
+      errorMsg.textContent = "Please select your festival day and complimentary T-shirt size.";
       return;
     }
+    if (selectedSeats.length !== qty) {
+      errorMsg.textContent = `Please select ${qty} seat${qty > 1 ? "s" : ""} on the arena seat map.`;
+      return;
+    }
+
+    if (activePayMethod === "UPI") {
+      const upi = document.getElementById("upiId").value.trim();
+      if (!upi.includes("@") || upi.length < 5) {
+        errorMsg.textContent = "Please enter a valid UPI ID (example: name@okicici).";
+        return;
+      }
+    } else if (activePayMethod === "Card") {
+      const cName = document.getElementById("cardName").value.trim();
+      const cNum = document.getElementById("cardNumber").value.replace(/\s/g, "");
+      const cExp = document.getElementById("cardExpiry").value.trim();
+      const cCvv = document.getElementById("cardCvv").value.trim();
+      if (cName.length < 3 || cNum.length !== 16 || cExp.length !== 5 || cCvv.length !== 3) {
+        errorMsg.textContent = "Please enter complete 16-digit card details, expiry (MM/YY), and 3-digit CVV.";
+        return;
+      }
+    } else if (activePayMethod === "NetBanking") {
+      const bank = document.getElementById("bankSelect").value;
+      if (!bank) {
+        errorMsg.textContent = "Please select your bank for Net Banking.";
+        return;
+      }
+    }
+
     if (!agreed) {
-      errorMsg.textContent = "Please agree to the festival entry guidelines before booking.";
+      errorMsg.textContent = "Please agree to the festival entry guidelines before paying.";
       return;
     }
 
     errorMsg.textContent = "";
-    localStorage.setItem(
-      "musicBlastUser",
-      JSON.stringify({ name, email, phone, age, city, emergencyPhone, pass, qty, shirt, attendDay })
-    );
-    window.location.href = "confirm.html";
+    const submitBtn = document.getElementById("paySubmitBtn");
+    submitBtn.textContent = "Processing Payment...";
+    submitBtn.disabled = true;
+
+    const totalPaid = document.getElementById("summaryTotal").textContent;
+    const uniqueTiers = [...new Set(selectedSeats.map((s) => s.tier))].join(" + ");
+
+    setTimeout(() => {
+      localStorage.setItem(
+        "musicBlastUser",
+        JSON.stringify({
+          name,
+          email,
+          phone,
+          age,
+          city,
+          emergencyPhone,
+          pass: uniqueTiers,
+          qty,
+          seats: selectedSeats.map((s) => s.id).join(", "),
+          shirt,
+          attendDay,
+          payMethod: activePayMethod,
+          totalPaid
+        })
+      );
+      window.location.href = "confirm.html";
+    }, 900);
   });
 }
