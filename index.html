@@ -1,7 +1,6 @@
 <html>
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MusicBlast 2027 | Presented by Team HypeX</title>
+  <title>MusicBlast 2027 | Team HypeX</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -9,7 +8,7 @@
 
   <canvas id="bgCanvas"></canvas>
 
-  <!-- Smooth Wordmark Opening Animation -->
+  <!-- Opening Wordmark Animation -->
   <div id="introOverlay">
     <div id="introStage" class="discord-morph">
       <span class="morph-x">X</span>
@@ -29,7 +28,8 @@
       <a href="#lineup">Lineup</a>
       <a href="#trailer">Trailer</a>
       <a href="#countdown-sec">Countdown</a>
-      <a href="#register">Register</a>
+      <a href="#register">Book Seats</a>
+      <a href="#faq">FAQ</a>
       <a href="#team">Team HypeX</a>
       <button id="themeToggle" type="button">Light Mode</button>
     </div>
@@ -38,39 +38,36 @@
   <!-- Main Content Wrapper -->
   <main class="container">
 
-    <!-- Clean Professional Hero Section -->
+    <!-- Hero Section -->
     <header id="hero">
       <div class="hero-badge">TEAM HYPEX PRESENTS</div>
       <h1 class="hero-title">MUSIC<span>BLAST</span> 2027</h1>
-      <p class="subtitle">Three Days of High-Voltage Electronic, Indie and Synthwave Performances at CODISSIA Grounds, Coimbatore</p>
+      <p class="subtitle">Live Concert Festival | March 15 to 17, 2027 | CODISSIA Grounds, Coimbatore</p>
       <div class="hero-actions">
-        <a href="#register" class="btn">Book Festival Passes</a>
-        <a href="#lineup" class="btn btn-outline">View Artist Lineup</a>
+        <a href="#register" class="btn">Select Seats & Book</a>
+        <a href="#lineup" class="btn btn-outline">Artist Lineup</a>
       </div>
     </header>
 
-    <!-- Event Overview & Amenities -->
+    <!-- Event Overview -->
     <section id="about" class="glass">
-      <h2>About The Festival</h2>
-      <p class="section-lead">
-        <strong>MusicBlast 2027</strong> is South India's premier 3-day open-air music and visual arts experience, featuring 25+ live acts, spatial surround audio, and interactive light installations.
-      </p>
+      <h2>Festival Schedule</h2>
 
       <div class="info-grid">
         <div class="info-card">
           <span class="info-tag">DAY 01 | MARCH 15</span>
-          <h3>Neon Synth and EDM Night</h3>
-          <p>High-energy bass drops, holographic stage visuals, and midnight DJ headliners.</p>
+          <h3>Rockstar Opening Night</h3>
+          <p>High-voltage live concert with stadium pyrotechnics and bass anthems.</p>
         </div>
         <div class="info-card">
           <span class="info-tag">DAY 02 | MARCH 16</span>
-          <h3>Indie and Live Fusion</h3>
-          <p>Live bands, unplugged sunset sessions, and South Indian electronic fusion artists.</p>
+          <h3>Soulful Melody & Indie</h3>
+          <p>Live orchestral fusion, acoustic sets, and chart-topping Tamil hits.</p>
         </div>
         <div class="info-card">
           <span class="info-tag">DAY 03 | MARCH 17</span>
-          <h3>Grand Finale and Laser Show</h3>
-          <p>All-star closing set synchronized with a 360-degree pyrotechnic light show.</p>
+          <h3>Grand Finale & Laser Show</h3>
+          <p>Closing concert synchronized with a 360-degree laser light spectacle.</p>
         </div>
       </div>
 
@@ -81,41 +78,47 @@
       </div>
     </section>
 
-    <!-- Artist Lineup & Stage Schedule -->
+    <!-- Tamil Artists Lineup -->
     <section id="lineup" class="glass">
-      <h2>Headlining Artists and Schedule</h2>
-      <p class="section-lead">Explore the main stage sets and acoustic dome performances across all three festival nights.</p>
+      <h2>Headlining Tamil Artists</h2>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-day="all">All Nights</button>
+        <button type="button" class="filter-btn" data-day="day1">Day 1 (Mar 15)</button>
+        <button type="button" class="filter-btn" data-day="day2">Day 2 (Mar 16)</button>
+        <button type="button" class="filter-btn" data-day="day3">Day 3 (Mar 17)</button>
+      </div>
 
       <div class="lineup-list">
-        <div class="lineup-row">
+        <div class="lineup-row" data-day="day1">
           <div class="lineup-time">7:30 PM | MAIN STAGE</div>
           <div class="lineup-artist">
-            <strong>KSHMR and Lost Stories</strong>
-            <span>Progressive House and Desi Bass Set</span>
+            <strong>Anirudh Ravichander</strong>
+            <span>Hukum World Tour Live Concert Set</span>
           </div>
           <span class="stage-pill">Day 1</span>
         </div>
-        <div class="lineup-row">
-          <div class="lineup-time">8:30 PM | MAIN STAGE</div>
+        <div class="lineup-row" data-day="day2">
+          <div class="lineup-time">8:00 PM | MAIN STAGE</div>
           <div class="lineup-artist">
-            <strong>Thaikkudam Bridge</strong>
-            <span>Live Rock, Classical and Folk Fusion</span>
+            <strong>Yuvan Shankar Raja & Sid Sriram</strong>
+            <span>U1 Drugs & Soulful Melodies Live</span>
           </div>
           <span class="stage-pill">Day 2</span>
         </div>
-        <div class="lineup-row">
-          <div class="lineup-time">9:00 PM | NEON ARENA</div>
+        <div class="lineup-row" data-day="day3">
+          <div class="lineup-time">8:30 PM | MAIN STAGE</div>
           <div class="lineup-artist">
-            <strong>Nucleya and Ritviz</strong>
-            <span>Future Bass and Indie Electronic Showcase</span>
+            <strong>A.R. Rahman</strong>
+            <span>Isai Puyal Grand Symphony Finale</span>
           </div>
           <span class="stage-pill">Day 3</span>
         </div>
-        <div class="lineup-row">
-          <div class="lineup-time">10:30 PM | 360 DOME</div>
+        <div class="lineup-row" data-day="day1 day2 day3">
+          <div class="lineup-time">10:30 PM | NEON ARENA</div>
           <div class="lineup-artist">
-            <strong>Midnight Synth Collective</strong>
-            <span>Immersive Spatial Audio Closing Finale</span>
+            <strong>Hiphop Tamizha & Santhosh Narayanan</strong>
+            <span>Tamil Hip-Hop & Folk Electronic Afterparty</span>
           </div>
           <span class="stage-pill">All Nights</span>
         </div>
@@ -126,7 +129,10 @@
     <section id="trailer" class="glass">
       <h2>Official Festival Trailer</h2>
       <div class="video-wrap">
-         <iframe src="https://drive.google.com/file/d/1zN_-kdyi0rm-PjrVH0uITHR9LdLNjI3k/preview" width="100%"  height="420" allow="autoplay" alowfullscreen></iframe>
+        <video controls poster="poster.jpg">
+          <source src="trailer.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
       </div>
     </section>
 
@@ -141,12 +147,13 @@
       </div>
     </section>
 
-    <!-- Expanded Registration Section -->
+    <!-- Registration, BookMyShow Seat Map & Payment -->
     <section id="register" class="glass">
-      <h2>Register for Festival Passes</h2>
-      <p class="section-lead">Complete all attendee details below to generate your digital festival pass and merchandise kit.</p>
+      <h2>Book Your Passes</h2>
 
       <form id="regForm" novalidate>
+        <!-- Step 1: Attendee Details -->
+        <h3 class="step-heading">1. Attendee Details</h3>
         <div class="form-grid">
           <input type="text" id="fullName" placeholder="Full Name" required>
           <input type="email" id="email" placeholder="Email Address" required>
@@ -155,19 +162,21 @@
           <input type="text" id="city" placeholder="City / District" required>
           <input type="tel" id="emergencyPhone" placeholder="Emergency Contact (10 Digits)" required>
 
-          <select id="passType" required>
-            <option value="">Select Pass Tier</option>
-            <option value="General Admission (Rs. 1,499)">General Admission - Rs. 1,499</option>
-            <option value="VIP Front Row (Rs. 3,999)">VIP Front Row - Rs. 3,999</option>
-            <option value="All-Access Backstage (Rs. 6,999)">All-Access Backstage - Rs. 6,999</option>
+          <select id="ticketQty" required>
+            <option value="1">1 Ticket</option>
+            <option value="2">2 Tickets</option>
+            <option value="3">3 Tickets</option>
+            <option value="4">4 Tickets</option>
+            <option value="5">5 Tickets</option>
+            <option value="6">6 Tickets</option>
           </select>
 
-          <select id="ticketQty" required>
-            <option value="">Number of Passes</option>
-            <option value="1 Pass">1 Pass</option>
-            <option value="2 Passes">2 Passes</option>
-            <option value="3 Passes">3 Passes</option>
-            <option value="4 Passes (Group)">4 Passes (Group)</option>
+          <select id="attendDay" required>
+            <option value="">Select Festival Day</option>
+            <option value="All 3 Days Full Pass">All 3 Days Full Pass</option>
+            <option value="Day 1 - Anirudh Live (Mar 15)">Day 1 - Anirudh Live (Mar 15)</option>
+            <option value="Day 2 - Yuvan & Sid Sriram (Mar 16)">Day 2 - Yuvan & Sid Sriram (Mar 16)</option>
+            <option value="Day 3 - A.R. Rahman Finale (Mar 17)">Day 3 - A.R. Rahman Finale (Mar 17)</option>
           </select>
 
           <select id="shirtSize" required>
@@ -178,46 +187,128 @@
             <option value="XL">Extra Large (XL)</option>
           </select>
 
-          <select id="attendDay" required>
-            <option value="">Preferred Entry Schedule</option>
-            <option value="All 3 Days Full Pass">All 3 Days Full Pass</option>
-            <option value="Day 1 Only (March 15)">Day 1 Only (March 15)</option>
-            <option value="Day 2 Only (March 16)">Day 2 Only (March 16)</option>
-            <option value="Day 3 Only (March 17)">Day 3 Only (March 17)</option>
-          </select>
+          <input type="text" id="selectedTierDisplay" value="Select seats below to auto-detect tier" readonly>
+        </div>
+
+        <!-- Step 2: BookMyShow-Style Arena Seat Layout -->
+        <h3 class="step-heading">2. Select Seats (BookMyShow Arena Layout)</h3>
+        <div class="bms-arena">
+          <div id="seatMap" class="bms-seat-container"></div>
+
+          <!-- Curved Stage Screen at Bottom (Classic BookMyShow Perspective) -->
+          <div class="bms-stage-wrap">
+            <div class="bms-stage-curve"></div>
+            <span class="bms-stage-label">MAIN STAGE — ALL EYES THIS WAY</span>
+          </div>
+
+          <div class="bms-legend">
+            <span><i class="bms-box available"></i> Available</span>
+            <span><i class="bms-box selected"></i> Selected</span>
+            <span><i class="bms-box sold"></i> Sold</span>
+          </div>
+
+          <div class="seat-status-bar">
+            <span>Seats: <strong id="selectedSeatsText">None</strong></span>
+            <span>Tickets: <strong id="requiredSeatsText">0 / 1 Selected</strong></span>
+          </div>
+        </div>
+
+        <!-- Step 3: Payment Checkout -->
+        <h3 class="step-heading">3. Payment Summary</h3>
+        <div class="payment-box">
+          <div class="price-summary">
+            <div id="tierBreakdown" class="price-row">
+              <span>Selected Tickets (0 Seats)</span>
+              <strong>Rs. 0</strong>
+            </div>
+            <div class="price-row">
+              <span>Convenience & GST (5%)</span>
+              <strong>Rs. <span id="summaryFee">0</span></strong>
+            </div>
+            <div class="price-row total-row">
+              <span>Total Payable</span>
+              <strong>Rs. <span id="summaryTotal">0</span></strong>
+            </div>
+          </div>
+
+          <div class="pay-tabs">
+            <button type="button" class="pay-tab active" data-method="UPI">UPI / GPay / PhonePe</button>
+            <button type="button" class="pay-tab" data-method="Card">Credit / Debit Card</button>
+            <button type="button" class="pay-tab" data-method="NetBanking">Net Banking</button>
+          </div>
+
+          <div id="payPanelUPI" class="pay-panel">
+            <input type="text" id="upiId" placeholder="Enter UPI ID (example: bhagavanth@okicici)">
+          </div>
+
+          <div id="payPanelCard" class="pay-panel hidden">
+            <div class="form-grid">
+              <input type="text" id="cardName" placeholder="Name on Card">
+              <input type="text" id="cardNumber" placeholder="16-Digit Card Number" maxlength="19">
+              <input type="text" id="cardExpiry" placeholder="Expiry (MM/YY)" maxlength="5">
+              <input type="password" id="cardCvv" placeholder="3-Digit CVV" maxlength="3">
+            </div>
+          </div>
+
+          <div id="payPanelNetBanking" class="pay-panel hidden">
+            <select id="bankSelect">
+              <option value="">Select Your Bank</option>
+              <option value="State Bank of India">State Bank of India</option>
+              <option value="HDFC Bank">HDFC Bank</option>
+              <option value="ICICI Bank">ICICI Bank</option>
+              <option value="Axis Bank">Axis Bank</option>
+              <option value="Indian Bank">Indian Bank</option>
+            </select>
+          </div>
         </div>
 
         <label class="terms-row">
           <input type="checkbox" id="agreeTerms">
-          <span>I confirm that the details entered are accurate and agree to the festival entry guidelines.</span>
+          <span>I confirm my details and agree to the festival entry guidelines.</span>
         </label>
 
         <p id="errorMsg"></p>
-        <button type="submit">Confirm and Book Pass</button>
+        <button type="submit" id="paySubmitBtn">Proceed to Pay Rs. <span id="btnPayAmount">0</span></button>
       </form>
+    </section>
+
+    <!-- Festival FAQ -->
+    <section id="faq" class="glass">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How do I collect my complimentary MusicBlast T-shirt?</summary>
+          <p>Show your digital Ticket ID at the Merchandise Counter near Gate 2 on your event day.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I mix seats from different tiers in one booking?</summary>
+          <p>Yes, each seat's exact tier price (Backstage 6,999rupees, VIP 3,999rupees, or General 1,499rupees) is automatically calculated in your total.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is re-entry permitted during the concert?</summary>
+          <p>Wristbands issued at entry allow re-entry between 4:00 PM and 11:30 PM.</p>
+        </details>
+      </div>
     </section>
 
     <!-- Team HypeX Section -->
     <section id="team" class="glass">
-      <h2>About Team HypeX</h2>
-      <p class="section-lead">
-        Engineered by <strong>Team HypeX</strong>, First-Year B.E. Artificial Intelligence and Machine Learning innovators at Sri Eshwar College of Engineering.
-      </p>
+      <h2>Team HypeX</h2>
       <div class="team-grid">
         <div class="member-card">
-          <h3>Bhagavanth</h3>
+          <h3>Bhagavanth </h3>
           <span class="roll-badge">26AM018</span>
-          <p>Full-Stack and UI Architecture</p>
+          <p>Full-Stack & UI Architecture</p>
         </div>
         <div class="member-card">
-          <h3>Anbarasu</h3>
+          <h3>Anbuarasu</h3>
           <span class="roll-badge">26AM011</span>
-          <p>Frontend and Interactive Logic</p>
+          <p>Frontend & Interactive Logic</p>
         </div>
         <div class="member-card">
           <h3>GopiKrishnan</h3>
           <span class="roll-badge">26AM030</span>
-          <p>Media and Validation Systems</p>
+          <p>Media & Validation Systems</p>
         </div>
       </div>
     </section>
