@@ -1,6 +1,6 @@
 <html>
 <head>
-  <title>Registration Confirmed - MusicBlast 2027 | Team HypeX</title>
+  <title>Pass Confirmed - MusicBlast 2027 | Team HypeX</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -24,9 +24,12 @@
   <main class="container">
     <section class="glass" style="margin-top: 135px;">
       <h1 class="hero-title" style="font-size: clamp(2rem, 5vw, 3.4rem);">PASS <span>CONFIRMED</span></h1>
-      <p class="subtitle">Your digital pass for <strong>MusicBlast 2027</strong> is ready.</p>
+      <p class="subtitle">Payment verified. Your digital pass and reserved seats for <strong>MusicBlast 2027</strong> are ready.</p>
       <div id="ticketDetails"></div>
-      <a href="index.html" class="btn">Back to Home</a>
+      <div class="hero-actions">
+        <button type="button" onclick="window.print()" class="btn btn-outline">Print / Save Pass</button>
+        <a href="index.html" class="btn">Back to Home</a>
+      </div>
     </section>
   </main>
 
@@ -38,15 +41,19 @@
     if (data) {
       box.innerHTML = `
         <p><strong>Ticket ID:</strong> MB-${Math.floor(100000 + Math.random() * 900000)}</p>
+        <p><strong>Transaction ID:</strong> TXN${Math.floor(10000000 + Math.random() * 90000000)}</p>
         <p><strong>Attendee Name:</strong> ${data.name}</p>
         <p><strong>Email:</strong> ${data.email}</p>
         <p><strong>Phone:</strong> ${data.phone}</p>
         <p><strong>Age / City:</strong> ${data.age} yrs, ${data.city}</p>
         <p><strong>Emergency Contact:</strong> ${data.emergencyPhone}</p>
-        <p><strong>Pass Tier:</strong> ${data.pass}</p>
-        <p><strong>Quantity:</strong> ${data.qty}</p>
-        <p><strong>Entry Schedule:</strong> ${data.attendDay}</p>
+        <p><strong>Pass Tier(s):</strong> ${data.pass}</p>
+        <p><strong>Reserved Seats:</strong> ${data.seats}</p>
+        <p><strong>Quantity:</strong> ${data.qty} Ticket(s)</p>
+        <p><strong>Schedule:</strong> ${data.attendDay}</p>
         <p><strong>Merch T-Shirt:</strong> Size ${data.shirt}</p>
+        <p><strong>Payment Method:</strong> ${data.payMethod}</p>
+        <p><strong>Total Paid:</strong> Rs. ${data.totalPaid}</p>
       `;
     } else {
       box.innerHTML = "<p>No registration details found.</p>";
